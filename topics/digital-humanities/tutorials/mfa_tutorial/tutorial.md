@@ -2,7 +2,7 @@
 layout: tutorial_hands_on
 title: Phonetic research using MFA, Praat, and new-fave
 level: Introductory
-zenodo_link: 'https://zenodo.org/records/2491726'
+zenodo_link: 'https://zenodo.org/record/2491726'
 questions:
   - What is forced alignment, and how can the Montreal Forced Aligner (MFA) be used to align audio recordings with their transcriptions?
   - How can out-of-vocabulary words be identified and added to a pronunciation dictionary?
@@ -38,17 +38,13 @@ answer_histories:
 ---
 
 This tutorial explains how to use the Montreal Forced Aligner (MFA) ({% cite mcauliffe17_interspeech %}),
-Verify its output in Praat ({% cite Praat %}), and automatically extract vowel formant measurements with new-fave ({% cite fruehwald-maier-2026 %}) on the Galaxy platform.
+verify its output in Praat ({% cite Praat %}), and automatically extract vowel formant measurements with new-fave ({% cite fruehwald-maier-2026 %}) on the Galaxy platform.
 
 The aligner breaks down speech into its smallest possible sounds (phones) and aligns the individual
 sounds to their corresponding orthographic transcription. For example, the word 'fox' is broken down
 into four sounds: F AA K S or /f ɑː k s/ (depending on whether you use ARPAbet or IPA for the transcription). The phonetic transcription of
 each sound is given a precise time boundary to match it to the corresponding sound in the audio file.
-Each sound can then be analyzed individually without the need for lengthy manual segmentation. For example, researchers can then
-measure and compare each pronunciation of a certain sound in very little time.
-
-To achieve this, MFA has acoustic models and pronunciation dictionaries for numerous languages,
-which can be selected in Galaxy.
+Each sound can then be analyzed individually without the need for lengthy manual segmentation. For example, researchers can then measure and compare each pronunciation of a certain sound in very little time.
 
 To achieve this, MFA has built-in acoustic models and pronunciation dictionaries for numerous languages,
 which can be selected in Galaxy. MFA outputs an aligned TextGrid, which is then used for the input of new-fave along
@@ -74,7 +70,7 @@ or be compressed into one .zip file to be uploaded into Galaxy.
 # Preprocessing
 
 Audio or video files must first be segmented and transcribed using e.g. Elan ({% cite wittenburg-etal-2006-elan %}) or Praat
-({% cite Praat %}) and the transcript exported as a TextGrid (alternatively as a .lab/.txt file, but these must be pasted in as a single line). The TextGrid should contain a single
+({% cite Praat %}) and the transcript exported as a TextGrid (alternatively as a .lab/.txt file but these must be pasted in as a single line). The TextGrid should contain a single
 tier with short intervals (a breath group). Each interval should correspond to an utterance in the audio file. The tier name can be a speaker ID (though this is not necessary).
 
 It is also possible to use automated speech recognition to pre-transcribe the files to speed up the transcription process. Please see steps 1 and 2 of
@@ -96,7 +92,7 @@ Before uploading, verify your files meet these requirements:
 - {% icon param-check %} Audio format is WAV or MP3 (WAV is best for quality)
 - {% icon param-check %} TextGrid contains a single tier with short intervals, each representing one breath group
 - {% icon param-check %} Transcription text matches the actual spoken content (typos will cause alignment errors)
-- {% icon param-check %} Speaker ID prefix is consistent, if present (e.g. all files start with a 2-3 character speaker code)
+- {% icon param-check %} Speaker ID prefix is consistent, if present (e.g. all files start with 2-3 character speaker code)
 
 The following example file matches the above criteria and will be used in the next steps.
 
@@ -104,13 +100,14 @@ The following example file matches the above criteria and will be used in the ne
 > <hands-on-title> Data Upload </hands-on-title>
 >
 > 1. Create a new history for this tutorial
-> 2. Import your files, or if you want to follow the tutorial, use the files from [Zenodo]({{ page.zenodo_link }}) or from
+> 2. Import your files or if you want to follow the tutorial use the files from [Zenodo]({{ page.zenodo_link }}) or from
 >    the shared data library (`GTN - Material` -> `{{ page.topic_name }}`
 >     -> `{{ page.title }}`):
 >
 >    ```
 >    https://zenodo.org/records/21371207/files/the_fox_and_the_grapes.zip
 >    ```
+>
 >
 >    {% snippet faqs/galaxy/datasets_import_via_link.md %}
 >
@@ -120,14 +117,13 @@ The following example file matches the above criteria and will be used in the ne
 >
 >    {% snippet faqs/galaxy/datasets_rename.md name="the_fox_and_the_grapes" %}
 >
->    {% snippet faqs/galaxy/datasets_change_datatype.md datatype="datatypes" %}
->
+
 {: .hands_on}
 
 # Align the files
 
 Before we align the files, we need to first check whether all of the words are
-in our dictionary. MFA offers the Find OOVs (out-of-vocabulary words) tool to do this.
+in our dictionary. MFA offers the Find OOVs (out of vocabulary words) tool to do this.
 
 
 ## Find OOVs
@@ -174,7 +170,7 @@ In order to generate the pronunciations of the OOVs, we need the OOV Words file.
 
 ## Generate missing pronunciations
 
-Now we can generate pronunciations for each of the out-of-vocabulary words using MFA's built-in grapheme-to-phoneme (G2P) tool. Select the same model you used for finding OOVs.
+Now we can generate pronunciations for each of the out of vocabulary words using MFA's built in grapheme-to-phoneme (G2P) tool. Select the same model you used for finding OOVs.
 
 > <hands-on-title> Generate pronunciations with G2P </hands-on-title>
 >
@@ -185,36 +181,35 @@ Now we can generate pronunciations for each of the out-of-vocabulary words using
 >        - *"Select G2P Model"*: `English Us (ARPA)`
 >
 > 2. Rename the output file for clarity:
->
 >    {% snippet faqs/galaxy/datasets_rename.md name="generated_pronunciations_oovs" %}
 >
->    **Expected output:** A dictionary file in MFA format (one entry per line: word followed by phonetic transcription). File size depends on the number of OOVs.
+> **Expected output:** A dictionary file in MFA format (one entry per line: word followed by phonetic transcription). File size depends on the number of OOVs.
 >
 >
-> > <question-title></question-title>
+> <question-title></question-title>
+>
+> 1. Why should G2P-generated pronunciations be checked manually?
+>
+> > <solution-title></solution-title>
 > >
-> > 1. Why should G2P-generated pronunciations be checked manually?
+> > 1. Automatically generated pronunciations may be inaccurate or inappropriate for a specific linguistic context. Since the pronunciation dictionaries are essential for accurate alignment and extraction, you must ensure each added word is correctly transcribed.
 > >
-> > > <solution-title></solution-title>
-> > >
-> > > 1. Automatically generated pronunciations may be inaccurate or inappropriate for a specific linguistic context. Since the pronunciation dictionaries are essential for accurate alignment and extraction, you must ensure each added word is correctly transcribed.
-> > >
-> > {: .solution}
-> >
+> {: .solution}
+>
 > {: .question}
 >
-> > <comment-title> Check the pronunciations manually </comment-title>
-> >
-> > There are several options for manually checking the generated pronunciations. In Galaxy, you can use the Editor (under Visualizations). Select the generated_pronunciations_oovs and enter your manual corrections.
-> > ![Screenshot of the editor]({% link topics/digital-humanities/tutorials/mfa_tutorial/images/editor.png %} "How to find the editor")
-> > Then click export and the edited file will appear in your history as generated_pronunciations_oovs (modified). Rename this file to corrected_oov_pronunciations (or something similar) and be sure to use it (and not the automatically generated output) in the next step.
-> >
-> {: .comment}
+>    > <comment-title> Check the pronunciations manually </comment-title>
+>    >
+>    > There are several options for manually checking the generated pronunciations. In Galaxy, you can use the Editor (under Visualizations). Select the generated_pronunciations_oovs and enter your manual corrections.
+>    > ![Screenshot of the editor]({% link topics/digital-humanities/tutorials/mfa_tutorial/images/editor.png %} "How to find the editor")
+>    > Then click export and the edited file will appear in your history as generated_pronunciations_oovs (modified). Rename this file to corrected_oov_pronunciations (or something similar) and be sure to use it (and not the automatically generated output) in the next step.
+>    >
+>    {: .comment}
 >
-> > <tip-title> Phonetic notation </tip-title>
-> >
-> > This tutorial uses ARPAbet phonetic notation for US English (e.g., AE, IH, K). Other models use IPA, which is the international standard for most other languages and varieties.
-> {: .tip}
+>    > <tip-title> Phonetic notation </tip-title>
+>    >
+>    > This tutorial uses ARPAbet phonetic notation for US English (e.g., AE, IH, K). Other models use IPA, which is the international standard for most other languages and varieties.
+>    {: .tip}
 >
 {: .hands_on}
 
@@ -233,9 +228,7 @@ Now we will add the new words to the built-in dictionary so that they are recogn
 >            - {% icon param-file %} *"MFA dictionary"*: `corrected_pronunciations_oovs` (Corrected output of **MFA G2P** {% icon tool %})
 >
 >
-> 2. Rename the output file for clarity:
->
->    {% snippet faqs/galaxy/datasets_rename.md name="updated_dictionary_english_us" %}
+> 2. Rename the output file for clarity:>    {% snippet faqs/galaxy/datasets_rename.md name="updated_dictionary_english_us" %}>            - {% icon param-file %} *"MFA dictionary"*: `corrected_oov_pronunciations` (Corrected output of **MFA G2P** {% icon tool %})
 >
 > **Expected output:** A merged dictionary file (single file, not a .zip) containing all entries from the built-in English US ARPA dictionary plus your newly generated pronunciations for OOV words. This is the complete dictionary your audio will be aligned against.
 >
@@ -269,7 +262,6 @@ Now we're ready to align the pronunciations with the audio. Since we only have o
 >        - *"Select Acoustic Model"*: `English Us (ARPA)`
 >
 > 2. Rename the output file for clarity:
->
 >    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrids" %}
 >
 > **Expected output:** A .zip archive containing TextGrid files (one per input file) with three tiers: words, phones (individual sounds), and word confidence scores. Total runtime depends on audio length.
@@ -286,8 +278,7 @@ To see the output files, we need to unzip the output .zip file.
 >
 >
 > 2. Rename the output file for clarity:
->
->    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrid" %}
+>    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrid %}
 >
 {: .hands_on}
 
@@ -296,7 +287,6 @@ To see the output files, we need to unzip the output .zip file.
 
 > <hands-on-title> Verify the phone boundaries </hands-on-title>
 > Automatic alignment can make errors, making minor corrections necessary. Also, problems in your transcription or audio files can also lead to misalignments. It is therefore important to verify the alignments and check to see what may have caused any major inaccuracies. For more information on how to use Praat, see [Praat's documentation](https://praat.org/manual/Intro.html), or click on **Intro** in the Help menu in Praat.
-> For this tutorial, checking in Praat is a bonus, but if you are using those tools for automatic alignment, this quality control is needed!
 > For this tutorial, checking in Praat is a bonus, but if you are using these tools for automatic alignment, this quality control is needed!
 >
 > 1. {% tool [Praat](interactive_tool_praat) %} with the following parameters:
@@ -321,9 +311,7 @@ To see the output files, we need to unzip the output .zip file.
 >    > **Praat playback tip:** Right-click on a TextGrid interval and select "Play" to hear just that segment.
 >    {: .comment}
 > 2. Rename the output file for clarity:
->
 >    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrid_reviewed" %}
->
 {: .hands_on}
 
 
@@ -365,6 +353,8 @@ For comparisons across speakers, raw formant values are often not sufficient bec
 One application is to visualize vowel spaces. Plotting F1 against F2 allows researchers to examine the relative position of vowels and compare vowel systems across speakers or groups. These plots can provide a first visualization of patterns such as vowel raising, fronting, lowering, backing, or mergers.
 - **Sociophonetic and variationist analysis:**
 Formant measurements are often used for sociophonetic research. For example, whether vowel production varies across different age groups, regions, social groups, style of speech, etc. These patterns can be used to study language variation and change.
+
+
 
 # Conclusion
 
