@@ -296,6 +296,7 @@ To see the output files, we need to unzip the output .zip file.
 
 > <hands-on-title> Verify the phone boundaries </hands-on-title>
 > Automatic alignment can make errors, making minor corrections necessary. Also, problems in your transcription or audio files can also lead to misalignments. It is therefore important to verify the alignments and check to see what may have caused any major inaccuracies. For more information on how to use Praat, see [Praat's documentation](https://praat.org/manual/Intro.html), or click on **Intro** in the Help menu in Praat.
+> For this tutorial, checking in Praat is a bonus, but if you are using those tools for automatic alignment, this quality control is needed!
 > For this tutorial, checking in Praat is a bonus, but if you are using these tools for automatic alignment, this quality control is needed!
 >
 > 1. {% tool [Praat](interactive_tool_praat) %} with the following parameters:
