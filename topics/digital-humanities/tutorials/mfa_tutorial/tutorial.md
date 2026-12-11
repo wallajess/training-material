@@ -181,6 +181,7 @@ Now we can generate pronunciations for each of the out of vocabulary words using
 >        - *"Select G2P Model"*: `English Us (ARPA)`
 >
 > 2. Rename the output file for clarity:
+>
 >    {% snippet faqs/galaxy/datasets_rename.md name="generated_pronunciations_oovs" %}
 >
 > **Expected output:** A dictionary file in MFA format (one entry per line: word followed by phonetic transcription). File size depends on the number of OOVs.
