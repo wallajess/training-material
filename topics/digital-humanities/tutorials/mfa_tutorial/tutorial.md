@@ -2,7 +2,7 @@
 layout: tutorial_hands_on
 title: Phonetic research using MFA, Praat, and new-fave
 level: Introductory
-zenodo_link: 'https://zenodo.org/record/2491726'
+zenodo_link: 'https://zenodo.org/records/2491726'
 questions:
   - What is forced alignment, and how can the Montreal Forced Aligner (MFA) be used to align audio recordings with their transcriptions?
   - How can out-of-vocabulary words be identified and added to a pronunciation dictionary?
@@ -228,7 +228,10 @@ Now we will add the new words to the built-in dictionary so that they are recogn
 >            - {% icon param-file %} *"MFA dictionary"*: `corrected_pronunciations_oovs` (Corrected output of **MFA G2P** {% icon tool %})
 >
 >
-> 2. Rename the output file for clarity:>    {% snippet faqs/galaxy/datasets_rename.md name="updated_dictionary_english_us" %}>            - {% icon param-file %} *"MFA dictionary"*: `corrected_oov_pronunciations` (Corrected output of **MFA G2P** {% icon tool %})
+> 2. Rename the output file for clarity:
+>
+>    {% snippet faqs/galaxy/datasets_rename.md name="updated_dictionary_english_us" %}
+>
 >
 > **Expected output:** A merged dictionary file (single file, not a .zip) containing all entries from the built-in English US ARPA dictionary plus your newly generated pronunciations for OOV words. This is the complete dictionary your audio will be aligned against.
 >
@@ -278,6 +281,7 @@ To see the output files, we need to unzip the output .zip file.
 >
 >
 > 2. Rename the output file for clarity:
+>
 >    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrid %}
 >
 {: .hands_on}
@@ -311,7 +315,9 @@ To see the output files, we need to unzip the output .zip file.
 >    > **Praat playback tip:** Right-click on a TextGrid interval and select "Play" to hear just that segment.
 >    {: .comment}
 > 2. Rename the output file for clarity:
+>
 >    {% snippet faqs/galaxy/datasets_rename.md name="aligned_textgrid_reviewed" %}
+>
 {: .hands_on}
 
 
